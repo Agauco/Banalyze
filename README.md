@@ -4,6 +4,7 @@ System analizy wideo meczów koszykówki wykorzystujący Computer Vision i uczen
 
 ## Funkcjonalności
 
+### Analiza wideo
 - ✅ Detekcja i śledzenie zawodników (YOLOv8 + ByteTrack)
 - ✅ Detekcja i śledzenie piłki z interpolacją
 - ✅ Przydzielanie drużyn na podstawie kolorów koszulek (K-Means)
@@ -11,11 +12,19 @@ System analizy wideo meczów koszykówki wykorzystujący Computer Vision i uczen
 - ✅ Detekcja podań i przechwytów
 - ✅ Wizualizacja z trójkątem nad graczem z piłką
 - ✅ Panel informacyjny ze statystykami posiadania
-- ✅ Narzędzia pomocnicze (bbox_utils, video_utils)
+- ✅ Mini-mapa taktyczna w czasie rzeczywistym
+
+### Analiza boiska i pomiary
 - ✅ Detekcja punktów kluczowych boiska (z fallback heurystycznym)
 - ✅ Transformacja perspektywy (2D tactical view)
-- ✅ Statystyki prędkości i dystansu
-- ✅ Mini-mapa taktyczna w czasie rzeczywistym
+- ✅ Statystyki prędkości i dystansu (km/h, metry)
+- ✅ Pomiar rzeczywistych odległości
+
+### Export i wizualizacja
+- ✅ Export statystyk do CSV/JSON
+- ✅ Generowanie wykresów i dashboardów (matplotlib)
+- ✅ Batch processing (przetwarzanie wielu filmów)
+- ✅ Kompleksowe raporty analityczne
 
 ## Struktura Projektu
 
@@ -142,6 +151,27 @@ python main.py --input game.mp4 --player-model models/yolov8x.pt --confidence 0.
 
 # Katalog wyjściowy
 python main.py --input game.mp4 --output-dir results
+
+# Export statystyk do CSV/JSON
+python main.py --input game.mp4 --export-stats
+```
+
+### Batch Processing
+
+Przetwarzanie wielu filmów naraz:
+
+```bash
+# Podstawowe użycie
+python batch_process.py --input-dir videos/
+
+# Z exportem statystyk
+python batch_process.py --input-dir videos/ --export-stats
+
+# Pomijanie już przetworzonych filmów
+python batch_process.py --input-dir videos/ --skip-existing
+
+# Własny katalog wyjściowy
+python batch_process.py --input-dir videos/ --output-dir results/
 ```
 
 ### Wszystkie parametry

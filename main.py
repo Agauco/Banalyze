@@ -791,6 +791,12 @@ Examples:
         help='End frame number (default: process entire video)'
     )
 
+    parser.add_argument(
+        '--export-stats',
+        action='store_true',
+        help='Export statistics to CSV/JSON files'
+    )
+
     args = parser.parse_args()
 
     # Validate input file
@@ -820,6 +826,30 @@ Examples:
         print(f"SUCCESS! Analyzed video saved to:")
         print(f"  {output_path}")
         print(f"{'='*60}\n")
+
+        # Export statistics if requested
+        if args.export_stats:
+            print(f"\n{'='*60}")
+            print(f"Exporting statistics...")
+            print(f"{'='*60}")
+
+            from utils.export_utils import StatisticsExporter
+
+            exporter = StatisticsExporter(output_dir=args.output_dir)
+
+            input_name = Path(args.input).stem
+            exported_files = exporter.export_complete_analysis(
+                team_assigner=analyzer.team_assigner,
+                ball_tracker=analyzer.ball_tracker,
+                ball_acquisition=analyzer.ball_acquisition,
+                speed_estimator=analyzer.speed_estimator,
+                view_transformer=analyzer.view_transformer,
+                base_filename=f"{input_name}_stats"
+            )
+
+            print(f"\n✓ Statistics exported:")
+            for key, path in exported_files.items():
+                print(f"  {key}: {path}")
 
         return 0
 

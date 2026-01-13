@@ -28,6 +28,12 @@ from .video_utils import (
     draw_text_with_background
 )
 
+from .export_utils import (
+    StatisticsExporter,
+    export_analysis_to_json,
+    export_players_to_csv
+)
+
 __all__ = [
     # BBox utilities
     'get_bbox_center',
@@ -50,5 +56,9 @@ __all__ = [
     'save_frame_as_image',
     'extract_frames',
     'resize_frame',
-    'draw_text_with_background'
+    'draw_text_with_background',
+    # Export utilities
+    'StatisticsExporter',
+    'export_analysis_to_json',
+    'export_players_to_csv'
 ]
