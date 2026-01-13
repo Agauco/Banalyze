@@ -1,0 +1,23 @@
+# AI Basketball Analysis System - Dependencies
+
+# Deep Learning & Computer Vision
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Video Processing
+opencv-python>=4.8.0
+
+# Tracking & Annotations
+supervision>=0.16.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Machine Learning (for team assignment)
+scikit-learn>=1.3.0
+
+# Optional: For CLIP-based team assignment
+# transformers>=4.30.0
+# pillow>=10.0.0
